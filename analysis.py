@@ -231,3 +231,33 @@ print("\nPlayers Classification:")
 high_rated_players = np.where(ratings_array >= 85)
 
 print("Number of High Rated Players:", len(high_rated_players[0]))
+
+# NumPy Rating Normalization
+
+print("\nNumPy Rating Normalization:")
+
+ratings_array = df["overall"].to_numpy()
+
+rating_mean = np.mean(ratings_array)
+rating_std = np.std(ratings_array)
+
+# NumPy uses ddof=0 by default, while Pandas std() uses ddof=1.
+# We use NumPy's default population standard deviation here.
+
+normalized_ratings = (ratings_array - rating_mean) / rating_std
+
+# Add normalized ratings to the dataset
+df["normalized_rating"] = normalized_ratings
+
+print("Original Average Rating:", rating_mean)
+print("Original Standard Deviation:", rating_std)
+
+print("\nNormalized Ratings:")
+print(df[["short_name", "overall", "normalized_rating"]].head(10))
+
+
+# Save Cleaned Dataset
+
+df.to_csv("data/players_21_cleaned.csv", index=False)
+
+print("\nCleaned Dataset Saved Successfully!")
