@@ -261,3 +261,25 @@ print(df[["short_name", "overall", "normalized_rating"]].head(10))
 df.to_csv("data/players_21_cleaned.csv", index=False)
 
 print("\nCleaned Dataset Saved Successfully!")
+
+# GroupBy Summary by Club
+
+print("\nPlayers Summary By Club:")
+
+club_summary = df.groupby("club_name").agg(
+    average_rating=("overall", "mean"),
+    maximum_rating=("overall", "max")
+)
+
+print(club_summary.head(10))
+
+# Create results folder
+import os
+os.makedirs("results", exist_ok=True)
+
+# Save summary table
+club_summary.to_csv(
+    "results/summary.csv",
+    encoding="utf-8-sig"
+)
+print("\nSummary Table Saved Successfully!")
