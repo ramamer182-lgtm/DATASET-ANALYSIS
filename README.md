@@ -49,5 +49,9 @@ python analysis.py
 - Identify top-rated players.
 - Create visualizations to understand the dataset.
 
+## Results
+
+The project generates a summary table that groups football players by club and calculates the average and maximum overall ratings. It also adds a new column called overall_zscore using NumPy to calculate the Z-score for each player's overall rating.
+
 ## Author
 Ram Amer
