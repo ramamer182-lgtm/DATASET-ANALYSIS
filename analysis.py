@@ -286,7 +286,8 @@ print("\nSummary Table Saved Successfully!")
 # Calculate Z-score using NumPy
 overall_mean = np.mean(df["overall"])
 overall_std = np.std(df["overall"], ddof=1)
-df["wrong_zscore"] = (
+
+df["overall_zscore"] = (
     df["overall"] - overall_mean
 ) / overall_std
 
