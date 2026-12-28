@@ -52,6 +52,19 @@ python analysis.py
 ## Results
 
 The project generates a summary table that groups football players by club and calculates the average and maximum overall ratings. It also adds a new column called overall_zscore using NumPy to calculate the Z-score for each player's overall rating.
+## How to Run
+
+1. Install the required libraries:
+   pip install -r requirements.txt
+
+2. Run the analysis:
+   python analysis.py
+
+## Limitations
+
+- The dataset contains missing values.
+- Some columns were removed during data cleaning.
+- The analysis is based on FIFA 21 data only.
 
 ## Author
 Ram Amer
