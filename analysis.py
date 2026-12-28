@@ -283,3 +283,14 @@ club_summary.to_csv(
     encoding="utf-8-sig"
 )
 print("\nSummary Table Saved Successfully!")
+# Calculate Z-score using NumPy
+overall_mean = np.mean(df["overall"])
+overall_std = np.std(df["overall"], ddof=1)
+
+df["overall_zscore"] = (
+    df["overall"] - overall_mean
+) / overall_std
+
+# Display first five values
+print("\nFirst 5 Z-score values:")
+print(df["overall_zscore"].head())
